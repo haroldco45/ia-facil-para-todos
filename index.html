@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>IA Fácil para Todos — Tu guía práctica de IA desde cero</title>
+<meta name="description" content="Taller de 7 fases para aprender a usar la inteligencia artificial en tu trabajo y tu día a día. 100% herramientas gratuitas, prompts listos para copiar y ejercicios prácticos.">
+<meta name="author" content="Vibras Positivas HM">
+<meta name="theme-color" content="#0B1220">
+
+<!-- Open Graph / Facebook / WhatsApp -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="IA Fácil para Todos">
+<meta property="og:url" content="https://ia-facil-para-todos.netlify.app/">
+<meta property="og:title" content="IA Fácil para Todos — Tu guía práctica de IA desde cero">
+<meta property="og:description" content="7 fases para dominar la IA en tu trabajo: prompts que funcionan, investigación confiable, análisis de documentos, imágenes y tu propio asistente personal. Todo con herramientas gratuitas.">
+<meta property="og:image" content="https://ia-facil-para-todos.netlify.app/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:locale" content="es_CO">
+
+<!-- Twitter Card -->
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="IA Fácil para Todos — Tu guía práctica de IA desde cero">
+<meta name="twitter:description" content="7 fases para dominar la IA en tu trabajo: prompts que funcionan, investigación confiable, análisis de documentos, imágenes y tu propio asistente personal.">
+<meta name="twitter:image" content="https://ia-facil-para-todos.netlify.app/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+:root{
+  --bg:#0B1220;
+  --panel:#0F1A2B;
+  --card:#111F33;
+  --line:#1E3049;
+  --txt:#E6EDF7;
+  --dim:#93A6BF;
+  --gold:#F2B84B;
+  --green:#34D399;
+  --blue:#5B9BF8;
+  --violet:#A78BFA;
+  --rose:#FB7185;
+  --sidebar:288px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  background:var(--bg);
+  color:var(--txt);
+  font-family:'Inter',system-ui,sans-serif;
+  font-size:15px;
+  line-height:1.65;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.ui{font-family:'Outfit',system-ui,sans-serif}
+code,kbd,pre,.mono{font-family:'JetBrains Mono',monospace}
+
+/* ============ LAYOUT ============ */
+.shell{display:flex;min-height:100vh}
+.sidebar{
+  width:var(--sidebar);flex:0 0 var(--sidebar);
+  background:var(--panel);border-right:1px solid var(--line);
+  height:100vh;position:sticky;top:0;overflow-y:auto;
+  display:flex;flex-direction:column;
+}
+.main{flex:1;min-width:0;padding:34px 40px 90px}
+.wrap{max-width:1020px}
+
+/* ============ SIDEBAR ============ */
+.brand{display:flex;gap:12px;align-items:center;padding:20px 18px 14px}
+.brand-logo{
+  width:40px;height:40px;flex:0 0 40px;border-radius:11px;
+  background:linear-gradient(145deg,var(--gold),#D98F1F);
+  color:#221703;display:grid;place-items:center;
+  font-family:'Outfit';font-weight:800;font-size:15px;
+}
+.brand-name{font-size:16px;font-weight:700;color:var(--gold);line-height:1.25}
+.brand-sub{font-size:11.5px;color:var(--dim);line-height:1.35}
+
+.iso{
+  margin:2px 18px 16px;padding:6px 11px;border-radius:999px;
+  background:rgba(242,184,75,.09);border:1px solid rgba(242,184,75,.28);
+  color:var(--gold);font-size:10.5px;font-weight:600;letter-spacing:.2px;
+  display:inline-flex;align-items:center;gap:6px;align-self:flex-start;
+}
+
+.prog-box{padding:0 18px 14px}
+.prog-top{display:flex;justify-content:space-between;font-size:11.5px;color:var(--dim);margin-bottom:7px}
+.prog-pct{color:var(--gold);font-weight:700}
+.prog-rail{height:5px;border-radius:99px;background:#17263C;overflow:hidden}
+.prog-fill{height:100%;width:0;border-radius:99px;background:linear-gradient(90deg,#D98F1F,var(--gold));transition:width .45s cubic-bezier(.4,0,.2,1)}
+
+.nav{padding:4px 10px 26px;display:flex;flex-direction:column;gap:3px}
+.nav-item{
+  display:flex;gap:11px;align-items:flex-start;text-align:left;width:100%;
+  padding:11px 12px;border-radius:11px;border:1px solid transparent;
+  background:transparent;color:inherit;cursor:pointer;font:inherit;
+  transition:background .15s,border-color .15s;
+}
+.nav-item:hover{background:#152438}
+.nav-item.active{border-color:rgba(242,184,75,.35);background:#16263C}
+.nav-ico{
+  width:30px;height:30px;flex:0 0 30px;border-radius:9px;display:grid;place-items:center;
+  background:#1B2C44;font-size:14px;transition:background .15s;
+}
+.nav-item.active .nav-ico{background:var(--gold)}
+.nav-t{font-family:'Outfit';font-size:13.5px;font-weight:600;line-height:1.3}
+.nav-item.active .nav-t{color:var(--gold)}
+.nav-d{font-size:11px;color:var(--dim);line-height:1.4;margin-top:2px}
+.nav-check{margin-left:auto;color:var(--green);font-size:13px;opacity:0;flex:0 0 auto}
+.nav-item.done .nav-check{opacity:1}
+
+.side-foot{margin-top:auto;padding:14px 18px 20px;border-top:1px solid var(--line);font-size:10.5px;color:#64789A;line-height:1.5}
+
+/* ============ CONTENIDO ============ */
+.eyebrow{
+  display:inline-flex;align-items:center;gap:7px;
+  padding:5px 12px;border-radius:999px;
+  background:rgba(242,184,75,.1);border:1px solid rgba(242,184,75,.3);
+  color:var(--gold);font-size:11.5px;font-weight:600;
+}
+h1{font-size:36px;font-weight:800;letter-spacing:-.8px;margin:16px 0 6px;line-height:1.12}
+.lead{color:var(--dim);font-size:16px;margin-bottom:26px}
+
+.note{
+  background:var(--card);border:1px solid var(--line);border-left:3px solid var(--green);
+  border-radius:12px;padding:16px 20px;margin-bottom:24px;font-size:14.5px;
+}
+.note b{color:var(--gold);font-weight:600}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-bottom:22px}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:18px 20px;border-left:3px solid var(--line);
+}
+.card.gold{border-left-color:var(--gold)}
+.card.blue{border-left-color:var(--blue)}
+.card.green{border-left-color:var(--green)}
+.card.violet{border-left-color:var(--violet)}
+.card.rose{border-left-color:var(--rose)}
+.card h3{font-size:15px;font-weight:600;margin-bottom:9px;display:flex;gap:8px;align-items:center}
+.card.gold h3{color:var(--gold)} .card.blue h3{color:var(--blue)}
+.card.green h3{color:var(--green)} .card.violet h3{color:var(--violet)}
+.card.rose h3{color:var(--rose)}
+.card p{font-size:14px;color:#C6D4E6;margin-bottom:8px}
+.card p:last-child{margin-bottom:0}
+.card b{color:var(--txt);font-weight:600}
+
+.sec-title{
+  display:flex;align-items:center;gap:10px;
+  font-family:'Outfit';font-size:17px;font-weight:700;color:var(--gold);
+  margin:30px 0 14px;
+}
+.sec-title::before{content:'▶';font-size:11px;color:var(--gold)}
+
+/* ---- PROMPT ---- */
+.prompt{background:var(--card);border:1px solid var(--line);border-radius:13px;overflow:hidden;margin-bottom:18px}
+.prompt-bar{
+  display:flex;align-items:center;gap:10px;flex-wrap:wrap;
+  padding:9px 14px;background:#0D1A2C;border-bottom:1px solid var(--line);
+}
+.prompt-tag{font-size:12px;color:var(--gold);font-weight:600;display:flex;gap:7px;align-items:center}
+.prompt-tools{margin-left:auto;font-size:10.5px;color:#6E86A6;letter-spacing:.3px}
+.copy{
+  background:rgba(242,184,75,.12);border:1px solid rgba(242,184,75,.35);color:var(--gold);
+  border-radius:7px;padding:4px 11px;font-size:11.5px;font-weight:600;cursor:pointer;
+  font-family:'Outfit';transition:background .15s;white-space:nowrap;
+}
+.copy:hover{background:rgba(242,184,75,.24)}
+.copy.ok{background:rgba(52,211,153,.16);border-color:rgba(52,211,153,.45);color:var(--green)}
+.prompt-body{padding:16px 18px;font-size:13.5px;line-height:1.75;color:#D3E0F0;white-space:pre-wrap;font-family:'JetBrains Mono';}
+
+/* ---- LISTAS ---- */
+ul.check{list-style:none;display:flex;flex-direction:column;gap:9px;margin:4px 0 0}
+ul.check li{position:relative;padding-left:26px;font-size:14px;color:#C6D4E6}
+ul.check li::before{content:'✓';position:absolute;left:0;top:0;color:var(--green);font-weight:700}
+ul.dot{list-style:none;display:flex;flex-direction:column;gap:8px;margin:4px 0 0}
+ul.dot li{position:relative;padding-left:20px;font-size:14px;color:#C6D4E6}
+ul.dot li::before{content:'';position:absolute;left:5px;top:9px;width:5px;height:5px;border-radius:50%;background:var(--gold)}
+ul.dot li b, ul.check li b{color:var(--txt);font-weight:600}
+
+/* ---- TABLA ---- */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:13px;margin-bottom:20px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:520px}
+th{background:#0D1A2C;color:var(--gold);text-align:left;padding:11px 15px;font-family:'Outfit';font-weight:600;font-size:12.5px}
+td{padding:11px 15px;border-top:1px solid var(--line);color:#C6D4E6;vertical-align:top}
+td b{color:var(--txt)}
+
+/* ---- EJERCICIO / ERROR ---- */
+.task{
+  background:linear-gradient(180deg,rgba(52,211,153,.09),rgba(52,211,153,.02));
+  border:1px solid rgba(52,211,153,.28);border-radius:13px;padding:17px 20px;margin:22px 0;
+}
+.task h4{color:var(--green);font-size:14.5px;margin-bottom:9px;display:flex;gap:8px;align-items:center}
+.warn{
+  background:linear-gradient(180deg,rgba(251,113,133,.08),rgba(251,113,133,.02));
+  border:1px solid rgba(251,113,133,.26);border-radius:13px;padding:17px 20px;margin:22px 0;
+}
+.warn h4{color:var(--rose);font-size:14.5px;margin-bottom:9px;display:flex;gap:8px;align-items:center}
+.task p,.warn p{font-size:14px;color:#C6D4E6}
+
+/* ---- PIE DE FASE ---- */
+.phase-end{
+  display:flex;gap:12px;align-items:center;flex-wrap:wrap;
+  margin-top:34px;padding-top:22px;border-top:1px solid var(--line);
+}
+.btn{
+  font-family:'Outfit';font-weight:600;font-size:13.5px;border-radius:10px;
+  padding:11px 20px;cursor:pointer;border:1px solid var(--line);
+  background:#152438;color:var(--txt);transition:transform .12s,background .15s;
+}
+.btn:hover{background:#1B2C44}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:linear-gradient(145deg,var(--gold),#D98F1F);color:#221703;border-color:transparent}
+.btn.primary:hover{filter:brightness(1.07)}
+.btn.done-btn.is-done{background:rgba(52,211,153,.14);border-color:rgba(52,211,153,.4);color:var(--green)}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+
+/* ---- CIERRE ---- */
+.finale{
+  background:linear-gradient(150deg,rgba(242,184,75,.12),rgba(167,139,250,.07));
+  border:1px solid rgba(242,184,75,.3);border-radius:16px;padding:26px 28px;margin-top:26px;text-align:center;
+}
+.finale h3{color:var(--gold);font-size:20px;margin-bottom:8px}
+.finale p{color:#C6D4E6;font-size:14.5px;max-width:560px;margin:0 auto}
+
+/* ---- FOOTER ---- */
+.foot{
+  margin-top:56px;padding-top:20px;border-top:1px solid var(--line);
+  text-align:center;color:#6E86A6;font-size:12px;line-height:1.7;
+}
+.foot b{color:var(--gold);font-weight:600}
+
+/* ---- TOAST ---- */
+.toast{
+  position:fixed;bottom:22px;left:50%;transform:translate(-50%,22px);
+  background:#16263C;border:1px solid rgba(52,211,153,.4);color:var(--green);
+  padding:11px 20px;border-radius:11px;font-size:13.5px;font-family:'Outfit';font-weight:600;
+  opacity:0;pointer-events:none;transition:all .28s;z-index:99;
+}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---- MÓVIL ---- */
+.topbar{display:none}
+.scrim{display:none}
+@media(max-width:940px){
+  .grid2{grid-template-columns:1fr}
+  .main{padding:16px 18px 70px}
+  h1{font-size:27px}
+  .topbar{
+    display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:40;
+    background:rgba(11,18,32,.96);backdrop-filter:blur(8px);
+    border-bottom:1px solid var(--line);padding:11px 16px;margin:-16px -18px 18px;
+  }
+  .burger{background:#152438;border:1px solid var(--line);color:var(--gold);border-radius:9px;
+    width:38px;height:38px;font-size:17px;cursor:pointer;flex:0 0 38px}
+  .topbar .brand-name{font-size:14.5px}
+  .sidebar{
+    position:fixed;top:0;left:0;z-index:60;transform:translateX(-100%);
+    transition:transform .25s ease;box-shadow:0 0 40px rgba(0,0,0,.5);
+  }
+  .sidebar.open{transform:translateX(0)}
+  .scrim{display:block;position:fixed;inset:0;background:rgba(4,8,15,.7);z-index:50;opacity:0;pointer-events:none;transition:opacity .25s}
+  .scrim.on{opacity:1;pointer-events:auto}
+  .prompt-tools{display:none}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px;border-radius:6px}
+</style>
+</head>
+<body>
+
+<div class="scrim" id="scrim"></div>
+
+<div class="shell">
+  <!-- ============ SIDEBAR ============ -->
+  <aside class="sidebar" id="sidebar">
+    <div class="brand">
+      <div class="brand-logo">IA</div>
+      <div>
+        <div class="brand-name">IA Fácil para Todos</div>
+        <div class="brand-sub">Tu guía práctica de IA desde cero</div>
+      </div>
+    </div>
+    <div class="iso">🛡 ISO/IEC 42001:2023 · Herramientas 100% Gratuitas</div>
+
+    <div class="prog-box">
+      <div class="prog-top"><span>Progreso del taller</span><span class="prog-pct" id="pct">0%</span></div>
+      <div class="prog-rail"><div class="prog-fill" id="fill"></div></div>
+    </div>
+
+    <nav class="nav" id="nav"></nav>
+
+    <div class="side-foot">
+      Taller autoguiado · 7 fases<br>
+      Vibras Positivas HM · Caucasia, Colombia
+    </div>
+  </aside>
+
+  <!-- ============ MAIN ============ -->
+  <main class="main">
+    <div class="topbar">
+      <button class="burger" id="burger" aria-label="Abrir menú de fases">☰</button>
+      <div>
+        <div class="brand-name">IA Fácil para Todos</div>
+        <div class="brand-sub" id="mobPhase">Fase 1 de 7</div>
+      </div>
+    </div>
+
+    <div class="wrap" id="content"></div>
+
+    <div class="wrap">
+      <div class="foot">
+        <b>Desarrollada por Vibras Positivas HM — Derechos de Autor Reservados</b><br>
+        Taller práctico de inteligencia artificial · Caucasia, Antioquia, Colombia
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="toast" id="toast">Prompt copiado</div>
+
+<script>
+/* ============ ALMACENAMIENTO SEGURO ============ */
+const store = (() => {
+  let mem = {};
+  const ok = (() => { try { localStorage.setItem('__t','1'); localStorage.removeItem('__t'); return true; } catch(e){ return false; } })();
+  return {
+    get(k){ try { return ok ? localStorage.getItem(k) : mem[k] ?? null; } catch(e){ return mem[k] ?? null; } },
+    set(k,v){ try { ok ? localStorage.setItem(k,v) : (mem[k]=v); } catch(e){ mem[k]=v; } }
+  };
+})();
+
+/* ============ CONTENIDO DEL TALLER ============ */
+const P = [
+{
+  id:1, ico:'⚡', t:'Fase 1: IA desde Cero', d:'Qué es, cómo piensa y cómo hablarle',
+  sub:'Qué es la IA, cómo piensa y cómo hablarle',
+  html:`
+  <div class="note">Esta clase es para ti. Aprende a usar la inteligencia artificial como herramienta para tu día a día, tu trabajo y tu futuro. <b>Todo con herramientas 100% gratuitas.</b></div>
+
+  <div class="grid2">
+    <div class="card gold"><h3>💡 ¿Qué es la IA generativa?</h3>
+      <p>Es un asistente digital que entiende lo que escribes y genera respuestas útiles. No piensa como tú: predice la mejor respuesta posible según tu instrucción. <b>Tu instrucción (prompt) lo es TODO.</b></p></div>
+    <div class="card blue"><h3>🔑 La regla de oro</h3>
+      <p><b>Basura entra = basura sale.</b></p>
+      <p>Si le das una instrucción vaga, la respuesta será vaga. Si le das contexto, rol y especificaciones claras, la respuesta será extraordinaria.</p></div>
+  </div>
+
+  <div class="card violet" style="margin-bottom:22px"><h3>🧠 Mentalidad clave</h3>
+    <p>La IA no reemplaza tu criterio. Es como un becario brillante: produce rápido, pero tú decides qué sirve y qué no. Siempre revisa, nunca copies a ciegas.</p></div>
+
+  <div class="sec-title">Las 4 herramientas gratuitas que vas a usar</div>
+  <div class="tbl-wrap"><table>
+    <tr><th>Herramienta</th><th>Dónde entra</th><th>Fuerte en</th></tr>
+    <tr><td><b>ChatGPT</b></td><td>chat.openai.com</td><td>Redacción, ideas, uso general. El más conocido.</td></tr>
+    <tr><td><b>Gemini</b></td><td>gemini.google.com</td><td>Documentos largos, integración con Google, búsqueda.</td></tr>
+    <tr><td><b>Claude</b></td><td>claude.ai</td><td>Textos largos, análisis de PDF, redacción cuidada.</td></tr>
+    <tr><td><b>Copilot</b></td><td>copilot.microsoft.com</td><td>Windows, Word y Excel. Genera imágenes gratis.</td></tr>
+  </table></div>
+  <p style="color:var(--dim);font-size:13.5px;margin-bottom:8px">Con una cuenta de correo tienes acceso gratuito a las cuatro. No necesitas pagar para completar este taller.</p>
+
+  <div class="sec-title">Tu primer prompt — pruébalo ahora</div>
+  ${promptBox('Prompt básico','Actúa como un experto en productividad personal. Quiero organizar mejor mi semana de trabajo.\n\nMi situación: trabajo de lunes a viernes, tengo reuniones impredecibles y me cuesta priorizar tareas.\n\nDame un sistema simple de 3 pasos que pueda aplicar desde mañana, con un ejemplo concreto para cada paso.')}
+
+  <div class="sec-title">Cómo se ve la diferencia</div>
+  <div class="grid2">
+    <div class="card rose"><h3>✗ Prompt pobre</h3>
+      <p class="mono" style="font-size:13px">"Escríbeme un correo para un cliente."</p>
+      <p>Resultado: un correo genérico, sin nombre, sin motivo, que igual toca reescribir completo.</p></div>
+    <div class="card green"><h3>✓ Prompt bueno</h3>
+      <p class="mono" style="font-size:13px">"Escribe un correo breve y cordial a un cliente mayorista que lleva 45 días en mora de $2.400.000. Ya le llamamos dos veces. Quiero conservar la relación comercial y proponer un acuerdo de pago en 3 cuotas. Tono firme pero respetuoso, máximo 120 palabras."</p>
+      <p>Resultado: un correo que puedes enviar casi sin tocar.</p></div>
+  </div>
+
+  <div class="task"><h4>🎯 Practica ahora</h4>
+    <p>Abre una de las cuatro herramientas, copia el prompt de arriba y ejecútalo. Luego cámbialo por tu situación real: tu horario, tu trabajo, tu problema. Compara las dos respuestas y verás en vivo la regla de oro.</p></div>
+
+  <div class="warn"><h4>⚠ Error común de principiante</h4>
+    <p>Escribir una sola línea y rendirse cuando la respuesta no sirve. La IA es una conversación, no un buscador. Si la respuesta no te gusta, respóndele: "Muy general, hazlo más corto y con ejemplos de mi sector".</p></div>
+  `
+},
+{
+  id:2, ico:'✏️', t:'Fase 2: Prompts que Funcionan', d:'El framework CREA para escribir instrucciones poderosas',
+  sub:'El framework CREA para escribir instrucciones poderosas',
+  html:`
+  <div class="note">Aquí está el 80% del valor del taller. Un buen prompt tiene cuatro partes. Con este método dejas de "preguntarle cosas a la IA" y empiezas a <b>darle instrucciones de trabajo.</b></div>
+
+  <div class="sec-title">El framework CREA</div>
+  <div class="grid2">
+    <div class="card gold"><h3>C — Contexto</h3>
+      <p>Explica tu situación real: quién eres, dónde trabajas, para quién es, qué ya intentaste. <b>Sin contexto, la IA inventa uno genérico.</b></p></div>
+    <div class="card blue"><h3>R — Rol</h3>
+      <p>Dile qué experto debe ser: abogado laboral, contador, profesor de primaria, vendedor. El rol cambia el vocabulario y la profundidad.</p></div>
+    <div class="card violet"><h3>E — Especificaciones</h3>
+      <p>Formato, extensión, tono, idioma, público. "Tabla de 3 columnas", "máximo 150 palabras", "lenguaje sencillo para adultos mayores".</p></div>
+    <div class="card green"><h3>A — Acción</h3>
+      <p>El verbo concreto: redacta, compara, resume, clasifica, corrige, traduce, genera 10 opciones. Un verbo claro por prompt.</p></div>
+  </div>
+
+  <div class="sec-title">Plantilla lista para reusar</div>
+  ${promptBox('Plantilla CREA','[ROL] Actúa como ____ con 15 años de experiencia en ____.\n\n[CONTEXTO] Mi situación es: ____. El público es: ____. Ya intenté ____ y no funcionó porque ____.\n\n[ACCIÓN] Necesito que ____.\n\n[ESPECIFICACIONES]\n- Formato: ____\n- Extensión: ____\n- Tono: ____\n- Incluye: ____\n- Evita: ____\n\nSi te falta información para hacerlo bien, hazme primero las preguntas necesarias.')}
+
+  <p style="color:var(--dim);font-size:13.5px;margin:-6px 0 6px">La última línea es un truco poderoso: obliga a la IA a preguntar en vez de inventar.</p>
+
+  <div class="sec-title">Ejemplo aplicado a un negocio real</div>
+  ${promptBox('CREA en acción','Actúa como un asesor comercial con experiencia en distribución mayorista de productos de consumo masivo.\n\nContexto: soy gerente comercial de una distribuidora que atiende tiendas de barrio en municipios pequeños. Tengo 6 vendedores en ruta y las ventas de la última semana cayeron 12% frente a la semana anterior. La competencia entró con descuentos.\n\nAcción: dame un plan de reacción para los próximos 7 días.\n\nEspecificaciones:\n- Formato: tabla con Día, Acción, Responsable, Resultado esperado\n- Máximo 7 filas\n- Acciones que no requieran bajar precios\n- Lenguaje directo, sin teoría de marketing')}
+
+  <div class="sec-title">Las 3 técnicas que multiplican tus resultados</div>
+  <ul class="dot">
+    <li><b>Dale un ejemplo.</b> Pega un texto que te guste y di: "escribe otro igual pero sobre ____". La IA imita formatos mejor que obedece descripciones.</li>
+    <li><b>Pide varias opciones.</b> "Dame 5 versiones con enfoques distintos" y luego "desarrolla la número 3". Es más rápido que corregir una sola.</li>
+    <li><b>Itera en la misma conversación.</b> "Más corto", "más humano", "quita los tecnicismos", "ahora en tono de WhatsApp". No empieces de cero cada vez.</li>
+  </ul>
+
+  <div class="task"><h4>🎯 Practica ahora</h4>
+    <p>Toma una tarea que hagas todas las semanas (un informe, un correo, una lista) y escríbela como prompt CREA. Guárdala en las notas de tu celular. Esa plantilla te va a servir cientos de veces.</p></div>
+
+  <div class="warn"><h4>⚠ Error común</h4>
+    <p>Meter cinco tareas en un solo prompt: "resume esto, tradúcelo, hazme una presentación y un correo". La calidad se desploma. Una acción por prompt, encadenadas en la misma conversación.</p></div>
+  `
+},
+{
+  id:3, ico:'🔍', t:'Fase 3: Investigar con IA', d:'Cómo buscar información confiable y verificarla',
+  sub:'Cómo buscar información confiable y verificarla',
+  html:`
+  <div class="note">La IA puede equivocarse con total seguridad. A eso se le llama <b>alucinación</b>: inventa datos, leyes, cifras o fuentes que suenan perfectos pero no existen. En esta fase aprendes a investigar sin caer en eso.</div>
+
+  <div class="grid2">
+    <div class="card rose"><h3>⚠ Por qué alucina</h3>
+      <p>La IA predice el texto más probable, no consulta una base de datos de verdades. Si no sabe algo, rellena el hueco con algo que <b>parece</b> correcto.</p></div>
+    <div class="card green"><h3>✓ La solución</h3>
+      <p>Obligarla a buscar en internet y a mostrarte los enlaces. Y verificar tú mismo todo dato que vayas a firmar, publicar o usar para decidir.</p></div>
+  </div>
+
+  <div class="sec-title">Regla de las 3 verificaciones</div>
+  <ul class="check">
+    <li><b>Cifras, fechas y nombres propios:</b> verifícalos siempre en la fuente original.</li>
+    <li><b>Leyes, decretos y artículos:</b> confírmalos en el sitio oficial (función pública, DIAN, ministerio correspondiente).</li>
+    <li><b>Enlaces y estudios citados:</b> ábrelos. Si un enlace no abre, probablemente no existe.</li>
+  </ul>
+
+  <div class="sec-title">Prompt de investigación con fuentes</div>
+  ${promptBox('Investigación verificable','Busca en internet información actualizada sobre: ____.\n\nQuiero un resumen para tomar una decisión, no un ensayo.\n\nEntrégalo así:\n1. Resumen en 5 puntos concretos\n2. Cifras clave con su fecha y su fuente\n3. Enlaces directos a cada fuente que uses\n4. Qué información NO pudiste confirmar\n\nSi un dato no lo encuentras en una fuente confiable, dilo explícitamente en vez de estimarlo.')}
+
+  <div class="sec-title">Prompt para comparar opciones</div>
+  ${promptBox('Comparador','Compara estas opciones: ____, ____ y ____.\n\nMi criterio de decisión es: ____ (por ejemplo: costo, tiempo de implementación, facilidad de uso).\n\nEntrégame:\n- Una tabla comparativa con esos criterios\n- La mejor opción para mi caso y por qué\n- El principal riesgo de esa opción\n- Qué necesitaría cambiar para que otra opción fuera la mejor')}
+
+  <div class="sec-title">Cuál usar para investigar</div>
+  <div class="tbl-wrap"><table>
+    <tr><th>Necesitas</th><th>Mejor opción</th><th>Por qué</th></tr>
+    <tr><td>Datos recientes con enlaces</td><td><b>Perplexity</b> o <b>Gemini</b></td><td>Buscan en vivo y citan la fuente de cada frase.</td></tr>
+    <tr><td>Entender un tema complejo</td><td><b>Claude</b> o <b>ChatGPT</b></td><td>Explican mejor, con más matices y ejemplos.</td></tr>
+    <tr><td>Normativa colombiana</td><td>Cualquiera <b>+ verificación oficial</b></td><td>Nunca cites una norma sin abrir el texto oficial.</td></tr>
+  </table></div>
+
+  <div class="task"><h4>🎯 Practica ahora</h4>
+    <p>Investiga un tema de tu trabajo con el prompt de fuentes. Luego abre los enlaces uno por uno. Vas a encontrar al menos una imprecisión: esa es la lección más valiosa de esta fase.</p></div>
+
+  <div class="warn"><h4>⚠ Error común</h4>
+    <p>Preguntar "¿qué dice la ley sobre ____?" y copiar la respuesta en un documento oficial. Si el dato tiene consecuencias legales, contables o de dinero, la IA es el borrador, no la fuente.</p></div>
+  `
+},
+{
+  id:4, ico:'📄', t:'Fase 4: Analizar Documentos', d:'PDFs, archivos y datos — la IA como lector experto',
+  sub:'PDFs, archivos y datos: la IA como lector experto',
+  html:`
+  <div class="note">Aquí la IA se vuelve un ahorro de horas reales: leer un contrato de 40 páginas, sacar los datos de 20 facturas o entender un informe técnico en minutos. <b>Solo tienes que arrastrar el archivo al chat.</b></div>
+
+  <div class="grid2">
+    <div class="card gold"><h3>📎 Qué puedes subir</h3>
+      <p>PDF, Word, Excel, CSV, imágenes y fotos de documentos. Claude y Gemini manejan los archivos más largos; Copilot trabaja dentro de Word y Excel.</p></div>
+    <div class="card rose"><h3>🔒 Antes de subir: datos personales</h3>
+      <p>No subas cédulas, historias clínicas, nóminas ni datos de clientes identificables a un chat público. En Colombia eso es tratamiento de datos personales (<b>Ley 1581 de 2012</b>). Tacha o reemplaza los datos sensibles antes.</p></div>
+  </div>
+
+  <div class="sec-title">Prompt para resumir un documento largo</div>
+  ${promptBox('Resumen ejecutivo','Analiza el documento adjunto.\n\nSoy ____ (tu cargo) y necesito decidir sobre ____.\n\nDame:\n1. De qué trata, en 3 líneas\n2. Los 5 puntos que más me afectan a mí, con la página donde están\n3. Fechas, plazos y cifras importantes\n4. Riesgos u obligaciones que asumo\n5. Las 3 preguntas que debería hacerle a quien me envió esto\n\nNo agregues nada que no esté en el documento. Si algo no aparece, dilo.')}
+
+  <div class="sec-title">Prompt para revisar un contrato</div>
+  ${promptBox('Revisión de contrato','Actúa como abogado revisando este contrato desde MI lado. Yo soy la parte ____ (contratante / contratista / arrendatario).\n\nSeñálame:\n- Cláusulas desbalanceadas o abusivas contra mí\n- Obligaciones que asumo y sus plazos exactos\n- Multas, penalidades y causales de terminación\n- Qué falta en el contrato y debería estar\n\nFormato: tabla con Cláusula, Riesgo para mí, Cambio que debo pedir.\n\nAclara que esto es un análisis preliminar y no reemplaza asesoría jurídica.')}
+
+  <div class="sec-title">Prompt para extraer datos a tabla</div>
+  ${promptBox('Extracción a Excel','Del archivo adjunto, extrae todos los ____ (facturas, productos, pagos) y organízalos en una tabla con estas columnas exactas:\n\n____ | ____ | ____ | ____\n\nReglas:\n- Un registro por fila, sin agrupar\n- Fechas en formato DD/MM/AAAA\n- Montos en números, sin símbolo de peso ni puntos de mil\n- Si un dato no aparece en el documento, escribe VACÍO\n\nAl final, entrégame la misma tabla en formato CSV para pegarla en Excel.')}
+
+  <div class="sec-title">Límites que debes conocer</div>
+  <ul class="dot">
+    <li><b>Documentos escaneados de mala calidad:</b> si tú no puedes leer la foto, la IA tampoco. Toma la foto con buena luz y de frente.</li>
+    <li><b>Archivos muy largos:</b> divídelos por capítulos o secciones y analiza por partes.</li>
+    <li><b>Números en documentos grandes:</b> la IA puede saltarse filas. Si los montos importan, verifica los totales tú mismo.</li>
+  </ul>
+
+  <div class="task"><h4>🎯 Practica ahora</h4>
+    <p>Sube un documento real de tu trabajo (sin datos personales) y usa el prompt de resumen ejecutivo. Cronometra cuánto te habría tomado leerlo completo. Ese número es tu ahorro semanal.</p></div>
+
+  <div class="warn"><h4>⚠ Error común</h4>
+    <p>Preguntar "¿qué dice este PDF?" sin decir quién eres ni qué vas a decidir. Recibes un resumen escolar. El contexto de tu decisión es lo que convierte el resumen en algo útil.</p></div>
+  `
+},
+{
+  id:5, ico:'🔀', t:'Fase 5: Organizar y Transformar', d:'Resumir, organizar, redactar y convertir información en resultados',
+  sub:'Resumir, organizar, redactar y convertir información en resultados',
+  html:`
+  <div class="note">Casi todo el trabajo de oficina es <b>transformar información de un formato a otro</b>: notas sueltas → acta, conversación → tareas, datos → informe. Esto es exactamente lo que mejor hace la IA.</div>
+
+  <div class="sec-title">De notas desordenadas a acta profesional</div>
+  ${promptBox('Acta de reunión','Convierte estas notas sueltas en un acta de reunión profesional.\n\nNOTAS:\n____ (pega aquí tus notas tal como las escribiste, con errores y todo)\n\nEstructura del acta:\n- Asunto, fecha y participantes\n- Temas tratados (viñetas cortas)\n- Decisiones tomadas\n- Compromisos: tabla con Tarea, Responsable, Fecha límite\n- Temas pendientes para la próxima reunión\n\nNo inventes participantes, fechas ni compromisos que no estén en las notas.')}
+
+  <div class="sec-title">De texto largo a mensaje que sí leen</div>
+  ${promptBox('Reescritura por público','Reescribe el siguiente texto para tres públicos distintos.\n\nTEXTO ORIGINAL:\n____\n\n1. WHATSAPP para mi equipo: máximo 60 palabras, directo, con la acción concreta al inicio.\n2. CORREO para mi jefe: máximo 120 palabras, formal, con la conclusión primero y el detalle después.\n3. EXPLICACIÓN para alguien externo: sin tecnicismos, con una analogía sencilla.\n\nMantén los datos exactos en las tres versiones.')}
+
+  <div class="sec-title">Convertir en algo accionable</div>
+  ${promptBox('De información a plan','Toma la siguiente información y conviértela en un plan de trabajo:\n\n____\n\nEntrégame:\n- Lista de tareas concretas (verbo + objeto, nada abstracto)\n- Orden de ejecución y qué depende de qué\n- Tiempo estimado por tarea\n- Qué puedo delegar y qué debo hacer yo\n- La única tarea que si no hago, bloquea todo lo demás\n\nMáximo 10 tareas. Si hay más, agrúpalas.')}
+
+  <div class="sec-title">Transformaciones que puedes pedir hoy mismo</div>
+  <div class="tbl-wrap"><table>
+    <tr><th>De</th><th>A</th><th>Uso real</th></tr>
+    <tr><td>Audio transcrito</td><td>Acta con compromisos</td><td>Reuniones y visitas a clientes</td></tr>
+    <tr><td>Lista desordenada</td><td>Tabla CSV para Excel</td><td>Inventarios, precios, contactos</td></tr>
+    <tr><td>Texto en inglés</td><td>Resumen en español</td><td>Manuales, fichas técnicas, artículos</td></tr>
+    <tr><td>Quejas de clientes</td><td>Categorías y frecuencia</td><td>Detectar el problema que más se repite</td></tr>
+    <tr><td>Informe extenso</td><td>5 viñetas para gerencia</td><td>Reportes semanales</td></tr>
+  </table></div>
+
+  <div class="task"><h4>🎯 Practica ahora</h4>
+    <p>Busca en tu celular las notas de la última reunión y páselas por el prompt de acta. Envíala al grupo el mismo día. Es la forma más rápida de que tu equipo note el cambio.</p></div>
+
+  <div class="warn"><h4>⚠ Error común</h4>
+    <p>Enviar el resultado sin leerlo. La IA a veces "completa" un compromiso o una fecha que nunca se dijo. Lee el acta antes de mandarla: tu firma va ahí, no la de la IA.</p></div>
+  `
+},
+{
+  id:6, ico:'🎨', t:'Fase 6: Imágenes y Presentaciones', d:'Crear contenido visual y presentaciones con IA gratuita',
+  sub:'Crear contenido visual y presentaciones con IA gratuita',
+  html:`
+  <div class="note">No necesitas saber diseño ni pagar un diseñador para material del día a día: publicaciones, avisos, portadas y presentaciones. <b>Todo lo de esta fase tiene versión gratuita.</b></div>
+
+  <div class="sec-title">Herramientas visuales gratuitas</div>
+  <div class="tbl-wrap"><table>
+    <tr><th>Herramienta</th><th>Para qué</th><th>Gratis</th></tr>
+    <tr><td><b>Copilot / Designer</b></td><td>Generar imágenes desde texto</td><td>Sí, con cuenta Microsoft</td></tr>
+    <tr><td><b>Gemini</b></td><td>Imágenes y edición conversacional</td><td>Sí, con cuenta Google</td></tr>
+    <tr><td><b>Canva</b></td><td>Avisos, flyers, redes sociales</td><td>Plan gratuito amplio</td></tr>
+    <tr><td><b>Gamma</b></td><td>Presentaciones completas desde un texto</td><td>Créditos gratuitos mensuales</td></tr>
+  </table></div>
+
+  <div class="sec-title">Anatomía de un prompt de imagen</div>
+  <div class="grid2">
+    <div class="card gold"><h3>Los 5 ingredientes</h3>
+      <p><b>1. Sujeto:</b> qué aparece.<br><b>2. Acción o pose:</b> qué está haciendo.<br><b>3. Entorno:</b> dónde está.<br><b>4. Estilo:</b> fotografía, ilustración plana, 3D, acuarela.<br><b>5. Detalles técnicos:</b> luz, ángulo, colores, formato.</p></div>
+    <div class="card green"><h3>Ejemplo completo</h3>
+      <p class="mono" style="font-size:12.5px">"Fotografía profesional de un tendero sonriente organizando productos en los estantes de su tienda de barrio en Colombia, luz natural de la mañana entrando por la puerta, colores cálidos, enfoque nítido en el rostro, fondo levemente desenfocado, formato horizontal 16:9."</p></div>
+  </div>
+
+  ${promptBox('Plantilla de imagen','[SUJETO] ____ \n[ACCIÓN] ____ \n[ENTORNO] ____ \n[ESTILO] fotografía profesional / ilustración plana / acuarela / 3D\n[LUZ Y COLOR] ____ \n[FORMATO] horizontal 16:9 / cuadrado 1:1 / vertical 9:16\n\nEvita: texto dentro de la imagen, manos en primer plano, marcas comerciales.')}
+
+  <p style="color:var(--dim);font-size:13.5px;margin:-6px 0 6px">El texto dentro de las imágenes generadas casi siempre sale con errores de ortografía. Genera la imagen sin texto y agrégalo tú en Canva.</p>
+
+  <div class="sec-title">Presentación completa en 10 minutos</div>
+  ${promptBox('Guion de presentación','Crea el guion de una presentación sobre: ____.\n\nPúblico: ____. Duración: ____ minutos. Objetivo: que el público ____.\n\nPara cada diapositiva entrégame:\n- Título corto (máximo 6 palabras)\n- 3 viñetas de máximo 12 palabras cada una\n- Qué debo decir yo mientras se muestra (2 frases)\n- Sugerencia de imagen\n\nMáximo 10 diapositivas. La primera debe enganchar con una pregunta o un dato, no con "Introducción".')}
+
+  <ul class="dot">
+    <li>Copia ese guion completo y pégalo en <b>Gamma</b>: te arma la presentación con diseño automáticamente.</li>
+    <li>Las diapositivas son apoyo visual, no el documento. Si tienes párrafos completos en pantalla, el público te deja de escuchar.</li>
+  </ul>
+
+  <div class="task"><h4>🎯 Practica ahora</h4>
+    <p>Genera una imagen para tu negocio con la plantilla de 5 ingredientes. Luego cámbiale un solo elemento (el estilo o la luz) y compara. Así aprendes qué palabra controla qué.</p></div>
+
+  <div class="warn"><h4>⚠ Error común</h4>
+    <p>Pedir imágenes con logos, personajes de películas o personas reales famosas. Además de salir mal, te expone a problemas de derechos de autor. Usa descripciones genéricas y tu propio logo encima.</p></div>
+  `
+},
+{
+  id:7, ico:'👑', t:'Nivel Jefe: Tu Asistente Personal', d:'Crea tu propio asistente de IA y domina los errores comunes',
+  sub:'Crea tu propio asistente de IA y domina los errores comunes',
+  html:`
+  <div class="note">Hasta aquí usaste la IA tarea por tarea. En esta última fase la conviertes en <b>tu asistente permanente</b>: uno que ya sabe quién eres, cómo escribes y qué necesitas, sin que tengas que explicárselo cada vez.</div>
+
+  <div class="sec-title">Configura tu asistente una sola vez</div>
+  <p style="color:#C6D4E6;font-size:14px;margin-bottom:14px">Las tres herramientas principales tienen un espacio para instrucciones permanentes: <b>ChatGPT</b> → Personalización / Instrucciones personalizadas · <b>Claude</b> → Proyectos e instrucciones · <b>Gemini</b> → Gems. Pega ahí el siguiente texto adaptado a ti.</p>
+
+  ${promptBox('Instrucciones permanentes','SOBRE MÍ\nMe llamo ____ y trabajo como ____ en ____. Mi sector es ____.\nMis responsabilidades principales son ____.\nMi público habitual es ____.\n\nCÓMO QUIERO QUE ME RESPONDAS\n- Español de Colombia, tono profesional pero cercano, sin palabras rebuscadas.\n- La conclusión primero, el detalle después.\n- Respuestas concretas y accionables, sin relleno ni introducciones largas.\n- Usa tablas cuando compares cosas y viñetas cuando enumeres.\n- Si te falta información importante, pregúntame antes de asumir.\n- Si algo no lo sabes con certeza, dilo. Prefiero un "no estoy seguro" a un dato inventado.\n\nQUÉ EVITAR\n- Frases de relleno tipo "excelente pregunta" o "espero que esto te ayude".\n- Consejos genéricos que sirven para cualquier persona.\n- Cifras, leyes o fuentes sin verificar.')}
+
+  <div class="sec-title">Tu rutina semanal con IA</div>
+  <div class="tbl-wrap"><table>
+    <tr><th>Momento</th><th>Qué le pides</th><th>Tiempo</th></tr>
+    <tr><td><b>Lunes en la mañana</b></td><td>Organizar prioridades de la semana según tus pendientes</td><td>10 min</td></tr>
+    <tr><td><b>Cada reunión</b></td><td>Convertir tus notas en acta con compromisos</td><td>5 min</td></tr>
+    <tr><td><b>Al recibir un documento</b></td><td>Resumen ejecutivo con riesgos y plazos</td><td>3 min</td></tr>
+    <tr><td><b>Antes de responder algo difícil</b></td><td>Tres versiones del mensaje con enfoques distintos</td><td>4 min</td></tr>
+    <tr><td><b>Viernes en la tarde</b></td><td>Informe semanal a partir de lo que hiciste</td><td>10 min</td></tr>
+  </table></div>
+
+  <div class="sec-title">Los 7 errores que separan a un principiante de un experto</div>
+  <ul class="dot">
+    <li><b>Dar contexto pobre.</b> La IA no sabe nada de ti si no se lo cuentas.</li>
+    <li><b>Rendirse en el primer intento.</b> La segunda y tercera versión siempre son mejores.</li>
+    <li><b>Copiar sin revisar.</b> Tu nombre va en ese documento, no el de la IA.</li>
+    <li><b>Creer las cifras a ciegas.</b> Todo número que importe se verifica en la fuente.</li>
+    <li><b>Subir datos personales de terceros.</b> Ley 1581 de 2012: es tu responsabilidad, no la de la herramienta.</li>
+    <li><b>Pedir cinco cosas en un prompt.</b> Una acción a la vez, encadenadas.</li>
+    <li><b>Dejar que la IA piense por ti.</b> Ella produce opciones; el criterio y la decisión siguen siendo tuyos.</li>
+  </ul>
+
+  <div class="sec-title">Tu checklist de dominio</div>
+  <ul class="check">
+    <li>Escribo prompts con contexto, rol, especificaciones y acción</li>
+    <li>Itero en vez de rendirme cuando la respuesta no me sirve</li>
+    <li>Verifico cifras, leyes y fuentes antes de usarlas</li>
+    <li>Protejo los datos personales antes de subir cualquier archivo</li>
+    <li>Tengo mis prompts favoritos guardados para reutilizarlos</li>
+    <li>Configuré mis instrucciones permanentes en al menos una herramienta</li>
+    <li>Uso la IA todos los días en al menos una tarea real</li>
+  </ul>
+
+  <div class="finale">
+    <h3>🎓 Terminaste el taller</h3>
+    <p>Ahora la diferencia no la hace saber más, sino usarlo. Elige una sola tarea de tu semana y hazla con IA los próximos siete días. En una semana no vas a querer volver atrás.</p>
+  </div>
+  `
+}
+];
+
+/* ============ HELPER PROMPT ============ */
+function promptBox(tag, body){
+  const esc = s => s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;');
+  return `<div class="prompt">
+    <div class="prompt-bar">
+      <span class="prompt-tag">&gt;_ ${tag}</span>
+      <span class="prompt-tools">ChatGPT · Gemini · Claude · Copilot</span>
+      <button class="copy" type="button" data-copy="${esc(body).replace(/"/g,'&quot;')}">📋 Copiar</button>
+    </div>
+    <div class="prompt-body">${esc(body)}</div>
+  </div>`;
+}
+
+/* ============ ESTADO ============ */
+let current = 1;
+let done = new Set((store.get('iafacil_done')||'').split(',').filter(Boolean).map(Number));
+
+const nav=document.getElementById('nav'), content=document.getElementById('content'),
+      fill=document.getElementById('fill'), pct=document.getElementById('pct'),
+      sidebar=document.getElementById('sidebar'), scrim=document.getElementById('scrim'),
+      toast=document.getElementById('toast'), mobPhase=document.getElementById('mobPhase');
+
+function buildNav(){
+  nav.innerHTML = P.map(p=>`
+    <button class="nav-item ${p.id===current?'active':''} ${done.has(p.id)?'done':''}" data-go="${p.id}">
+      <span class="nav-ico">${p.ico}</span>
+      <span style="min-width:0">
+        <span class="nav-t">${p.t}</span>
+        <span class="nav-d">${p.d}</span>
+      </span>
+      <span class="nav-check">✓</span>
+    </button>`).join('');
+}
+
+function updateProgress(){
+  const v = Math.round(done.size/P.length*100);
+  fill.style.width = v+'%';
+  pct.textContent = v+'%';
+  store.set('iafacil_done',[...done].join(','));
+}
+
+function render(id){
+  current = id;
+  const p = P.find(x=>x.id===id);
+  const isDone = done.has(id);
+  content.innerHTML = `
+    <span class="eyebrow">🚀 Fase ${id} de ${P.length}</span>
+    <h1>${p.t.replace(/^Fase \d+: /,'')}</h1>
+    <p class="lead">${p.sub}</p>
+    ${p.html}
+    <div class="phase-end">
+      <button class="btn done-btn ${isDone?'is-done':''}" id="markBtn">${isDone?'✓ Fase completada':'Marcar como completada'}</button>
+      <button class="btn" id="prevBtn" ${id===1?'disabled':''}>← Anterior</button>
+      <button class="btn primary" id="nextBtn" ${id===P.length?'disabled':''}>Siguiente fase →</button>
+    </div>`;
+  mobPhase.textContent = `Fase ${id} de ${P.length}`;
+  buildNav();
+  window.scrollTo({top:0,behavior:'instant'});
+
+  document.getElementById('markBtn').onclick = () => {
+    done.has(id) ? done.delete(id) : done.add(id);
+    updateProgress(); render(id);
+  };
+  const prev=document.getElementById('prevBtn'), next=document.getElementById('nextBtn');
+  if(prev) prev.onclick = () => id>1 && render(id-1);
+  if(next) next.onclick = () => { if(id<P.length){ done.add(id); updateProgress(); render(id+1);} };
+}
+
+/* ============ EVENTOS ============ */
+nav.addEventListener('click', e=>{
+  const b = e.target.closest('[data-go]');
+  if(b){ render(+b.dataset.go); closeMenu(); }
+});
+
+document.addEventListener('click', async e=>{
+  const b = e.target.closest('.copy');
+  if(!b) return;
+  const txt = b.dataset.copy;
+  try{ await navigator.clipboard.writeText(txt); }
+  catch(err){
+    const ta=document.createElement('textarea');
+    ta.value=txt; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    try{ document.execCommand('copy'); }catch(e2){}
+    document.body.removeChild(ta);
+  }
+  b.classList.add('ok'); b.textContent='✓ Copiado';
+  toast.classList.add('show');
+  setTimeout(()=>{ b.classList.remove('ok'); b.textContent='📋 Copiar'; toast.classList.remove('show'); },1800);
+});
+
+function openMenu(){ sidebar.classList.add('open'); scrim.classList.add('on'); }
+function closeMenu(){ sidebar.classList.remove('open'); scrim.classList.remove('on'); }
+document.getElementById('burger').onclick = openMenu;
+scrim.onclick = closeMenu;
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape') closeMenu();
+  if(e.target.tagName==='INPUT'||e.target.tagName==='TEXTAREA') return;
+  if(e.key==='ArrowRight' && current<P.length) render(current+1);
+  if(e.key==='ArrowLeft' && current>1) render(current-1);
+});
+
+/* ============ INICIO ============ */
+render(1);
+updateProgress();
+</script>
+</body>
+</html>
